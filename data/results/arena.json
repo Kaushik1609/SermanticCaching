@@ -1,5 +1,5 @@
 {
-  "run_id": "r_74d61c",
+  "run_id": "r_18e98d",
   "dataset_size": 120,
   "thresholds": {
     "T_HIT": 0.85,
@@ -24,8 +24,8 @@
       "precision": 1.0,
       "false_hit_rate": 0.0,
       "recall_same": 0.12,
-      "avg_lookup_ms": 6.0,
-      "p95_lookup_ms": 8.3,
+      "avg_lookup_ms": 5.0,
+      "p95_lookup_ms": 6.0,
       "llm_calls_avoided": 6,
       "est_cost_saved": 0.0002
     },
@@ -35,20 +35,20 @@
       "precision": 0.57,
       "false_hit_rate": 0.43,
       "recall_same": 0.56,
-      "avg_lookup_ms": 64.2,
-      "p95_lookup_ms": 80.7,
+      "avg_lookup_ms": 33.8,
+      "p95_lookup_ms": 43.6,
       "llm_calls_avoided": 51,
       "est_cost_saved": 0.0013
     },
     {
       "strategy": "semantic_verified",
-      "hit_rate": 0.29,
-      "precision": 0.83,
-      "false_hit_rate": 0.17,
-      "recall_same": 0.56,
-      "avg_lookup_ms": 61.0,
-      "p95_lookup_ms": 80.8,
-      "llm_calls_avoided": 35,
+      "hit_rate": 0.3,
+      "precision": 0.86,
+      "false_hit_rate": 0.14,
+      "recall_same": 0.6,
+      "avg_lookup_ms": 30.4,
+      "p95_lookup_ms": 44.4,
+      "llm_calls_avoided": 36,
       "est_cost_saved": 0.0009
     }
   ],

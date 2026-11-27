@@ -13,7 +13,12 @@ if str(root_dir) not in sys.path:
 
 from backend.app import config
 from backend.engine.embedding.embedder import embed, warm_up
-from backend.engine.search.normalizer import normalize, compute_exact_key, compute_config_hash
+from backend.engine.search.normalizer import (
+    normalize,
+    canonicalize_for_embedding,
+    compute_exact_key,
+    compute_config_hash,
+)
 from backend.engine.store import repo
 
 DEMO_ENTRIES = [
@@ -121,7 +126,7 @@ def seed():
         for i, item in enumerate(DEMO_ENTRIES, 1):
             q_norm = normalize(item["query"])
             exact_key = compute_exact_key(q_norm, "default", config_hash)
-            q_emb = embed(q_norm)
+            q_emb = embed(canonicalize_for_embedding(q_norm))
 
             entry_id = repo.insert_entry(
                 context_key="default",

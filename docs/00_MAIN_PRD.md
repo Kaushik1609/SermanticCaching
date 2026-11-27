@@ -64,8 +64,9 @@ Format: **24-hour build** (assumed; if the real timeline is longer, keep the gat
 ## 3. Core definitions (everyone uses exactly these)
 - **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`, 384 dimensions, output **L2-normalised** (length 1).
 - **Similarity** = `1 − cosine_distance` (pgvector `<=>` returns distance). Range about 0 to 1 for normal text.
-- **Normalization** (`normalize(q)`): Unicode NFKC, trim, collapse whitespace. Casing is **kept** for the embedding. Lowercasing is used **only** for the exact-match key.
-- **exact_key** = `sha256(lower(normalize(q)) + "|" + context_key + "|" + config_hash)`.
+- **Normalization** (`normalize(q)`): Unicode NFKC, trim, collapse whitespace. Casing is **kept** for `query_text` storage, LLM input, and Match Verifier (`V4`/`V5`).
+- **Pre-embedding canonicalization** (`canonicalize_for_embedding(q)`): starts from `normalize(q)`, strips leading conversational filler prefixes (`can you`, `could you`, `please`, `tell me`), and expands under-aligned shorthand tech abbreviations (`ml`, `nlp`, `cnn`, `venv`, `llm`, `k8s`, `js`, `ts`, `db`, `ai`) while keeping natively well-aligned protocol terms (`http`, `sql`, `api`) intact.
+- **exact_key** = `sha256(strip_trailing_punct(lower(normalize(q))) + "|" + context_key + "|" + config_hash)`. Lowercasing and trailing punctuation stripping (`?!.,;:`) are used **only** for the exact-match key.
 - **config_hash** = `sha256(provider | model | temperature | system_prompt)`. A cached answer is reusable only under the same config.
 - **context_key:** scope of reuse (app, tenant, knowledge base). Default `"default"`. Entries never cross contexts.
 - **Thresholds (starting points, tuned by the sweep):** `T_HIT = 0.85`, `T_LOW = 0.75`. Similarity in `[T_LOW, T_HIT)` is the **ambiguous band** and is treated as a MISS.

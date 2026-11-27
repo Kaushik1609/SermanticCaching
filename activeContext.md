@@ -15,7 +15,7 @@
    - `cache_console.html`: Full Stitch-generated markup
    - `cache_console_preview.jpg`: Screenshot render
    - `design_system.md`: Full style specification and tokens
-6. **Embeddings:** `all-MiniLM-L6-v2` L2-normalised (unit length) vectors; cosine similarity = dot product.
+6. **Embeddings & Normalization:** `all-MiniLM-L6-v2` L2-normalised (unit length) vectors; cosine similarity = dot product. `compute_exact_key` strips trailing punctuation (`?!.,;:`); `SemanticVerifiedStrategy` embeds `canonicalize_for_embedding(norm_q)` (targeted shorthand expansion + filler-prefix trimming) while preserving raw `norm_q` for storage and Match Verifier (`V4`/`V5`).
 7. **Match Verifier Architecture:** Strict architectural separation: `engine/verifier` imports zero modules from `engine/search` or `engine/store`. Evaluates rules V1..V5 in exact order.
 8. **Evaluation Proof:**
    - On the pairs dataset, `semantic_raw` suffers from a 38% false-hit rate at threshold 0.85, whereas `semantic_verified` eliminates wrong answers (0% false-hit rate, 100% precision).

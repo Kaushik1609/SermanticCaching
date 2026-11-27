@@ -24,7 +24,12 @@ from backend.app import config
 from backend.app.models import QueryRequest, QueryResponse
 from backend.engine.embedding.embedder import embed
 from backend.engine.llm.factory import get_llm
-from backend.engine.search.normalizer import normalize, compute_exact_key, compute_config_hash
+from backend.engine.search.normalizer import (
+    normalize,
+    canonicalize_for_embedding,
+    compute_exact_key,
+    compute_config_hash,
+)
 from backend.engine.store import repo
 from backend.engine.strategies.base import BaseStrategy
 from backend.engine.verifier.time_sensitive import is_time_sensitive
@@ -143,9 +148,10 @@ class SemanticVerifiedStrategy(BaseStrategy):
         # ── Step 4 & 5: Embed and pgvector top-K search ───────────────────
         candidates = []
         q_emb = None
+        embed_q = canonicalize_for_embedding(norm_q)
         if not db_error:
             try:
-                q_emb = embed(norm_q)
+                q_emb = embed(embed_q)
                 candidates = repo.search_top_k(q_emb, context_key=ctx, k=5)
             except Exception:
                 db_error = True
@@ -275,7 +281,7 @@ class SemanticVerifiedStrategy(BaseStrategy):
 
         try:
             if q_emb is None:
-                q_emb = embed(norm_q)
+                q_emb = embed(embed_q)
             repo.insert_entry(
                 context_key=ctx,
                 query_text=norm_q,

@@ -110,3 +110,17 @@
   - `render.yaml`: Blueprint specification for 1-click cloud deployment of PostgreSQL 16 pgvector database and Dockerized FastAPI backend.
   - **Live Verification:** Verified Render live backend (`https://cacheiq-backend.onrender.com/api/health` ➔ 200 OK with `db_ok: true`, `model_loaded: true`, `llm_mode: gemini`). All 65 tests passing.
 
+### [Cleanup] Repository Root Hygiene
+- **Status:** Completed
+- **Changes:**
+  - Removed redundant root duplicates `00_MAIN_PRD (2).md`, `builder1.md`, and `builder2.md` (superseded by canonical `docs/00_MAIN_PRD.md`, `docs/builder1.md`, and `docs/builder2.md`).
+  - Kept `frontend/sweep.png` (actively referenced by `frontend/arena.html`).
+
+### [Phase P11] Pre-Embedding Canonicalization & Punctuation-Insensitive Exact Keys
+- **Status:** Completed
+- **Changes:**
+  - `docs/00_MAIN_PRD.md`: Updated §3 normalization and `exact_key` definitions.
+  - `backend/engine/search/normalizer.py`: Updated `compute_exact_key()` to strip trailing punctuation (`?!.,;:`) while preserving internal tokens; added `canonicalize_for_embedding()` to strip conversational filler prefixes and expand targeted shorthand tech abbreviations (`ml`, `nlp`, `cnn`, `venv`, `llm`, `k8s`, `js`, `ts`, `db`, `ai`) while keeping native protocol terms (`http`, `sql`, `api`) intact.
+  - `backend/engine/strategies/semantic_verified.py` & `scripts/seed_demo.py`: Embed `canonicalize_for_embedding(norm_q)` while storing/verifying surface `norm_q`.
+  - `backend/tests/test_normalizer.py`: Added unit tests covering Unicode/whitespace normalization, trailing punctuation exact-key equivalence, targeted shorthand expansion, and `SemanticVerifiedStrategy` integration.
+
